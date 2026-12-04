@@ -102,7 +102,7 @@ hooks = [
     name = "actionlint",
     entry = "uv run --group=dev actionlint",
     language = "system",
-    files = '^\.github/workflows/.*\.ya?ml$',
+    files = { glob = ".github/workflows/**/*.{yaml,yml}" },
     stages = ["pre-commit"]
   },
   {
@@ -126,7 +126,7 @@ hooks = [
     name = "pyproject-fmt",
     entry = "uv run --group=dev pyproject-fmt",
     language = "system",
-    files = '^pyproject\.toml$',
+    files = { glob = "pyproject.toml" },
     stages = ["pre-commit"]
   },
   {
