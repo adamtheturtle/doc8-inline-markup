@@ -45,6 +45,7 @@ dev = [
     "actionlint-py==1.7.12.25",
     "check-manifest==0.51",
     "doc8==2.0.0",
+    "import-linter==2.17",
     "mypy==2.4.1",
     "prek==0.5.12",
     "pyproject-fmt==2.31.3",
@@ -118,3 +119,19 @@ report.exclude_also = [
     "if TYPE_CHECKING:",
 ]
 report.show_missing = true
+
+[tool.importlinter]
+root_package = "doc8_inline_markup"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "rst-without-doc8"
+name = "reStructuredText analysis stays independent of Doc8"
+type = "forbidden"
+source_modules = [
+    "doc8_inline_markup._rst",
+]
+forbidden_modules = [
+    "doc8_inline_markup._doc8",
+    "doc8",
+]
