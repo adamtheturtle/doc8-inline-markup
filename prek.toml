@@ -13,7 +13,8 @@ repo = "meta"
 hooks = [
   {
     id = "check-useless-excludes",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   }
 ]
 
@@ -23,11 +24,13 @@ rev = "v6.0.0"
 hooks = [
   {
     id = "check-added-large-files",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "check-case-conflict",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "check-executables-have-shebangs",
@@ -35,11 +38,13 @@ hooks = [
   },
   {
     id = "check-merge-conflict",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "check-shebang-scripts-are-executable",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "check-symlinks",
@@ -51,23 +56,28 @@ hooks = [
   },
   {
     id = "check-toml",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "check-vcs-permalinks",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "check-yaml",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "end-of-file-fixer",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "trailing-whitespace",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   }
 ]
 
@@ -77,19 +87,23 @@ rev = "v1.10.0"
 hooks = [
   {
     id = "rst-directive-colons",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "rst-inline-touching-normal",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "text-unicode-replacement-char",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "rst-backticks",
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   }
 ]
 
@@ -103,7 +117,8 @@ hooks = [
     entry = "uv run --group=dev actionlint",
     language = "system",
     files = { glob = ".github/workflows/**/*.{yaml,yml}" },
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "ruff-check",
@@ -111,7 +126,8 @@ hooks = [
     entry = "uv run --group=dev ruff check --fix",
     language = "system",
     types = ["python"],
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "ruff-format",
@@ -119,7 +135,8 @@ hooks = [
     entry = "uv run --group=dev ruff format",
     language = "system",
     types = ["python"],
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "pyproject-fmt",
@@ -127,7 +144,8 @@ hooks = [
     entry = "uv run --group=dev pyproject-fmt",
     language = "system",
     files = { glob = "pyproject.toml" },
-    stages = ["pre-commit"]
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"]
   },
   {
     id = "mypy",
@@ -136,7 +154,8 @@ hooks = [
     language = "system",
     types = ["python"],
     pass_filenames = false,
-    stages = ["pre-push"]
+    stages = ["pre-push"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "doc8",
@@ -144,7 +163,8 @@ hooks = [
     entry = "uv run --group=dev doc8",
     language = "system",
     types = ["rst"],
-    stages = ["pre-push"]
+    stages = ["pre-push"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "sphinx-lint",
@@ -152,7 +172,8 @@ hooks = [
     entry = "uv run --group=dev sphinx-lint --enable=all --disable=line-too-long",
     language = "system",
     types = ["rst"],
-    stages = ["pre-push"]
+    stages = ["pre-push"],
+    groups = ["lint-pre-push"]
   },
   {
     id = "check-manifest",
@@ -160,6 +181,7 @@ hooks = [
     entry = "uv run --group=dev check-manifest",
     language = "system",
     pass_filenames = false,
-    stages = ["manual"]
+    stages = ["manual"],
+    groups = ["lint-manual"]
   }
 ]
