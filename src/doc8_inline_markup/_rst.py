@@ -45,8 +45,9 @@ class _LintInliner(Inliner):
         self.lines: list[int] = []
         self._paragraph_lines = 0
 
+    # The Docutils parser returns nodes and messages as a tuple.
     @override
-    def parse(
+    def parse(  # noqa: NTR001
         self,
         text: str,
         lineno: int,
@@ -56,7 +57,8 @@ class _LintInliner(Inliner):
         self._paragraph_lines = text.count("\n")
         return super().parse(text, lineno, memo, parent)
 
-    def _emphasis(self, match: Match[str], lineno: int) -> _InlineResult:
+    # Docutils unpacks the result of each inline handler.
+    def _emphasis(self, match: Match[str], lineno: int) -> _InlineResult:  # noqa: NTR001
         delimiter = match["start"]
         handler = Inliner.strong if delimiter == "**" else Inliner.emphasis
         before, inlines, remaining, messages = handler(self, match, lineno)
