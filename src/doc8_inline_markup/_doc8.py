@@ -23,8 +23,9 @@ class CheckInlineMarkup(ContentCheck):
 
     REPORTS = frozenset({_DIAGNOSTIC_CODE})
 
+    # doc8's reporting hook uses tuple diagnostics.
     @override
-    def report_iter(
+    def report_iter(  # noqa: NTR001
         self,
         parsed_file: ParsedFile,
     ) -> Iterator[tuple[int, str, str]]:
