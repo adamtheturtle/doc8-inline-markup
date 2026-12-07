@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, override
+from dataclasses import dataclass
+from functools import partial
+from types import MethodType
+from typing import TYPE_CHECKING
 
 from docutils import nodes
 from docutils.frontend import get_default_settings
@@ -11,12 +14,28 @@ from docutils.parsers.rst.states import Inliner
 from docutils.utils import escape2null, new_document
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterator
     from re import Match
-    from types import SimpleNamespace
 
 type _InlineResult = tuple[
     str, list[nodes.Node], str, list[nodes.system_message]
 ]
+
+
+@dataclass(frozen=True)
+class _InlineMatch:
+    before: str
+    inlines: list[nodes.Node]
+    remaining: str
+    messages: list[nodes.system_message]
+
+    def __iter__(
+        self,
+    ) -> Iterator[str | list[nodes.Node] | list[nodes.system_message]]:
+        yield self.before
+        yield self.inlines
+        yield self.remaining
+        yield self.messages
 
 
 class _LintInliner(Inliner):
@@ -35,45 +54,63 @@ class _LintInliner(Inliner):
 
     def __init__(self) -> None:
         super().__init__()
-        self.dispatch = {
-            **self.dispatch,
-            # Docutils dispatches to unbound methods with the inliner as
-            # the first argument. types-docutils models these as bound.
-            "*": _LintInliner._emphasis,  # type: ignore[dict-item]
-            "**": _LintInliner._emphasis,  # type: ignore[dict-item]
+        # Docutils dispatches to unbound handlers and unpacks their result.
+        # types-docutils models these handlers as already bound.
+        vars(self)["dispatch"] = {
+            delimiter: partial(
+                self._inspect_match,
+                handler=MethodType(handler, self),
+                inspect_markup=delimiter in {"*", "**"},
+            )
+            for delimiter, handler in self.dispatch.items()
         }
         self.lines: list[int] = []
-        self._paragraph_lines = 0
+        self._paragraph_lines: int | None = None
 
-    # The Docutils parser returns nodes and messages as a tuple.
-    @override
-    def parse(  # noqa: NTR001
+    @property
+    def parent(self) -> nodes.Element:
+        return self._parent
+
+    @parent.setter
+    def parent(self, value: nodes.Element) -> None:
+        # The standard inliner sets parent at the start of every parse.
+        self._parent = value
+        self._paragraph_lines = None
+
+    def _inspect_match(
         self,
-        text: str,
+        _inliner: Inliner,
+        match: Match[str],
         lineno: int,
-        memo: SimpleNamespace,
-        parent: nodes.Element,
-    ) -> tuple[list[nodes.Node], list[nodes.system_message]]:
-        self._paragraph_lines = text.count("\n")
-        return super().parse(text, lineno, memo, parent)
-
-    # Docutils unpacks the result of each inline handler.
-    def _emphasis(self, match: Match[str], lineno: int) -> _InlineResult:  # noqa: NTR001
-        delimiter = match["start"]
-        handler = Inliner.strong if delimiter == "**" else Inliner.emphasis
-        before, inlines, remaining, messages = handler(self, match, lineno)
-        if inlines and isinstance(inlines[0], (nodes.strong, nodes.emphasis)):
+        *,
+        handler: Callable[[Match[str], int], _InlineResult],
+        inspect_markup: bool,
+    ) -> _InlineMatch:
+        remaining_lines = match.string.count("\n")
+        if self._paragraph_lines is None:
+            self._paragraph_lines = remaining_lines
+        before, inlines, remaining, messages = handler(match, lineno)
+        if (
+            inspect_markup
+            and inlines
+            and isinstance(inlines[0], (nodes.strong, nodes.emphasis))
+        ):
             raw = inlines[0].rawsource
+            delimiter = match["start"]
             body = raw[len(delimiter) : -len(delimiter)]
             offset = self._literal_offset(text=body)
             if offset is not None:
-                # Docutils passes the unconsumed suffix of the paragraph to
-                # each inline handler and keeps its original line number.
-                span_offset = self._paragraph_lines - match.string.count("\n")
+                # Later handlers receive only the unconsumed suffix.
+                span_offset = self._paragraph_lines - remaining_lines
                 self.lines.append(
                     lineno + span_offset + before.count("\n") + offset
                 )
-        return before, list(inlines), remaining, messages
+        return _InlineMatch(
+            before=before,
+            inlines=inlines,
+            remaining=remaining,
+            messages=messages,
+        )
 
     def _literal_offset(self, *, text: str) -> int | None:
         escaped = escape2null(text)

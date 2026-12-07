@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, override
 
 from doc8.checks import ContentCheck
@@ -18,20 +19,35 @@ _DIAGNOSTIC_CODE = "RST001"
 _DIAGNOSTIC_MESSAGE = "Move inline code outside emphasis."
 
 
+@dataclass(frozen=True)
+class _Diagnostic:
+    line: int
+    code: str
+    message: str
+
+    def __iter__(self) -> Iterator[int | str]:
+        yield self.line
+        yield self.code
+        yield self.message
+
+
 class CheckInlineMarkup(ContentCheck):
     """Report inline literals inside reStructuredText emphasis."""
 
     REPORTS = frozenset({_DIAGNOSTIC_CODE})
 
-    # doc8's reporting hook uses tuple diagnostics.
     @override
-    def report_iter(  # noqa: NTR001
+    def report_iter(
         self,
         parsed_file: ParsedFile,
-    ) -> Iterator[tuple[int, str, str]]:
+    ) -> Iterator[_Diagnostic]:
         if parsed_file.extension.lower() == ".rst":
             for line in lint(
                 text=parsed_file.contents,
                 source=parsed_file.filename,
             ):
-                yield line, _DIAGNOSTIC_CODE, _DIAGNOSTIC_MESSAGE
+                yield _Diagnostic(
+                    line=line,
+                    code=_DIAGNOSTIC_CODE,
+                    message=_DIAGNOSTIC_MESSAGE,
+                )
