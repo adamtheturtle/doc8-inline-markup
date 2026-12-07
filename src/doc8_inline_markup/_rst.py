@@ -55,13 +55,17 @@ class _LintInliner(Inliner):
         parent: nodes.Element,
     ) -> tuple[list[nodes.Node], list[nodes.system_message]]:
         self._paragraph_lines = text.count("\n")
-        return super().parse(text, lineno, memo, parent)
+        return super().parse(
+            text=text, lineno=lineno, memo=memo, parent=parent
+        )
 
     # Docutils unpacks the result of each inline handler.
     def _emphasis(self, match: Match[str], lineno: int) -> _InlineResult:  # noqa: NTR001
         delimiter = match["start"]
         handler = Inliner.strong if delimiter == "**" else Inliner.emphasis
-        before, inlines, remaining, messages = handler(self, match, lineno)
+        before, inlines, remaining, messages = handler(
+            self=self, match=match, lineno=lineno
+        )
         if inlines and isinstance(inlines[0], (nodes.strong, nodes.emphasis)):
             raw = inlines[0].rawsource
             body = raw[len(delimiter) : -len(delimiter)]
@@ -76,9 +80,9 @@ class _LintInliner(Inliner):
         return before, list(inlines), remaining, messages
 
     def _literal_offset(self, *, text: str) -> int | None:
-        escaped = escape2null(text)
+        escaped = escape2null(text=text)
         for match in self.patterns.initial.finditer(escaped):
-            if match["start"] != "\x60\x60" or self.quoted_start(match):
+            if match["start"] != "\x60\x60" or self.quoted_start(match=match):
                 continue
             end = self.patterns.literal.search(escaped[match.end("start") :])
             if end and end.start(1):
@@ -96,6 +100,6 @@ def lint(*, text: str, source: str) -> list[int]:
     settings.report_level = 5
     settings.halt_level = 6
     settings.syntax_highlight = "none"
-    document = new_document(source, settings=settings)
-    parser.parse(text, document)
+    document = new_document(source_path=source, settings=settings)
+    parser.parse(inputstring=text, document=document)
     return sorted(inliner.lines)
