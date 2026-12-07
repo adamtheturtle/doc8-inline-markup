@@ -121,3 +121,6 @@ report.exclude_also = [
     "if TYPE_CHECKING:",
 ]
 report.show_missing = true
+
+[tool.strict_kwargs]
+require_explicit_parameter_kinds = true
