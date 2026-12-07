@@ -19,7 +19,7 @@ _DIAGNOSTIC_CODE = "RST001"
 _DIAGNOSTIC_MESSAGE = "Move inline code outside emphasis."
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class _Diagnostic:
     line: int
     code: str

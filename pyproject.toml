@@ -55,7 +55,7 @@ dev = [
     "ruff==0.17.6",
     "shellcheck-py==0.11.0.1",
     "sphinx-lint==1.0.2",
-    "strict-kwargs==2026.12.7.post1",
+    "strict-kwargs==2026.12.7.post2",
     "types-docutils==0.23.0.20261122",
 ]
 format-dedent = [ "format-dedent==0.2.0" ]
@@ -140,4 +140,5 @@ forbidden_modules = [
 ]
 
 [tool.strict_kwargs]
+require_keyword_only_dataclasses = true
 require_explicit_parameter_kinds = true

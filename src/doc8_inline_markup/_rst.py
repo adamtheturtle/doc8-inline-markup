@@ -22,7 +22,7 @@ type _InlineResult = tuple[
 ]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class _InlineMatch:
     before: str
     inlines: list[nodes.Node]
