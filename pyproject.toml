@@ -89,7 +89,6 @@ lint.per-file-ignores."tests/*.py" = [
     "PLR2004",
     "S603",
 ]
-
 lint.pydocstyle.convention = "google"
 
 [tool.pyproject-fmt]
