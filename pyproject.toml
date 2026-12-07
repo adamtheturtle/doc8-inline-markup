@@ -121,9 +121,3 @@ report.exclude_also = [
     "if TYPE_CHECKING:",
 ]
 report.show_missing = true
-
-[tool.strict_kwargs]
-# Existing callable contracts retained during the KW003 rollout.
-ignore_definitions = [
-    "src.doc8_inline_markup._rst._LintInliner._emphasis",
-]

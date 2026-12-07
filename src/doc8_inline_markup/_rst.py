@@ -60,7 +60,7 @@ class _LintInliner(Inliner):
         )
 
     # Docutils unpacks the result of each inline handler.
-    def _emphasis(self, match: Match[str], lineno: int) -> _InlineResult:  # noqa: NTR001
+    def _emphasis(self, match: Match[str], lineno: int, /) -> _InlineResult:  # noqa: NTR001
         delimiter = match["start"]
         handler = Inliner.strong if delimiter == "**" else Inliner.emphasis
         before, inlines, remaining, messages = handler(
