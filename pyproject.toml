@@ -46,7 +46,7 @@ dev = [
     "check-manifest==0.51",
     "doc8==2.0.0",
     "mypy==2.4.1",
-    "no-tuple-returns==2026.12.6",
+    "no-tuple-returns==2026.12.7",
     "prek==0.6.0",
     "pyproject-fmt==2.31.4",
     "pytest==9.2.0",
@@ -89,7 +89,6 @@ lint.per-file-ignores."tests/*.py" = [
     "PLR2004",
     "S603",
 ]
-lint.external = [ "NTR" ]
 lint.pydocstyle.convention = "google"
 
 [tool.pyproject-fmt]
