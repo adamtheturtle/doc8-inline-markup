@@ -72,7 +72,7 @@ class _LintInliner(Inliner):
         return self._parent
 
     @parent.setter
-    def parent(self, value: nodes.Element) -> None:
+    def parent(self, value: nodes.Element, /) -> None:
         # The standard inliner sets parent at the start of every parse.
         self._parent = value
         self._paragraph_lines = None
@@ -82,6 +82,7 @@ class _LintInliner(Inliner):
         _inliner: Inliner,
         match: Match[str],
         lineno: int,
+        /,
         *,
         handler: Callable[[Match[str], int], _InlineResult],
         inspect_markup: bool,
@@ -113,9 +114,9 @@ class _LintInliner(Inliner):
         )
 
     def _literal_offset(self, *, text: str) -> int | None:
-        escaped = escape2null(text)
+        escaped = escape2null(text=text)
         for match in self.patterns.initial.finditer(escaped):
-            if match["start"] != "\x60\x60" or self.quoted_start(match):
+            if match["start"] != "\x60\x60" or self.quoted_start(match=match):
                 continue
             end = self.patterns.literal.search(escaped[match.end("start") :])
             if end and end.start(1):
@@ -133,6 +134,6 @@ def lint(*, text: str, source: str) -> list[int]:
     settings.report_level = 5
     settings.halt_level = 6
     settings.syntax_highlight = "none"
-    document = new_document(source, settings=settings)
-    parser.parse(text, document)
+    document = new_document(source_path=source, settings=settings)
+    parser.parse(inputstring=text, document=document)
     return sorted(inliner.lines)

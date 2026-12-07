@@ -34,6 +34,10 @@ jobs:
           enable-cache: true
           cache-dependency-glob: '**/pyproject.toml'
 
+      - name: Check Python parameter kinds
+        if: matrix.group == 'lint-pre-commit'
+        run: uv run --python ${{ matrix.python-version }} --group=dev strict-kwargs check src
+
       - name: Lint
         uses: j178/prek-action@v3.1.2
         with:
