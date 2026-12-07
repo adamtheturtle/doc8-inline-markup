@@ -57,6 +57,7 @@ dev = [
     "sphinx-lint==1.0.2",
     "types-docutils==0.23.0.20261122",
 ]
+format-dedent = [ "format-dedent==0.2.0" ]
 release = [
     "check-wheel-contents==0.6.3",
     "twine>=6.2",
