@@ -125,6 +125,16 @@ hooks = [
     require_serial = true
   },
   {
+    id = "strict-kwargs-definitions",
+    name = "strict-kwargs definitions",
+    entry = "uv run --group=dev strict-kwargs check --require-explicit-parameter-kinds",
+    language = "python",
+    files = { glob = "src/**" },
+    types_or = ["python"],
+    additional_dependencies = ["uv==0.11.7"],
+    require_serial = true
+  },
+  {
     id = "ruff-format",
     name = "ruff format",
     entry = "uv run --group=dev ruff format",

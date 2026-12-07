@@ -54,6 +54,7 @@ dev = [
     "ruff==0.17.6",
     "shellcheck-py==0.11.0.1",
     "sphinx-lint==1.0.2",
+    "strict-kwargs==2026.12.6",
     "types-docutils==0.23.0.20261122",
 ]
 release = [
@@ -120,3 +121,9 @@ report.exclude_also = [
     "if TYPE_CHECKING:",
 ]
 report.show_missing = true
+
+[tool.strict_kwargs]
+# Existing callable contracts retained during the KW003 rollout.
+ignore_definitions = [
+    "src.doc8_inline_markup._rst._LintInliner._emphasis",
+]
