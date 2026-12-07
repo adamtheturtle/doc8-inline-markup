@@ -45,10 +45,11 @@ dev = [
     "actionlint-py==1.7.12.25",
     "check-manifest==0.51",
     "doc8==2.0.0",
+    "import-linter==2.17",
     "mypy==2.4.1",
-    "no-tuple-returns==2026.12.6",
-    "prek==0.5.12",
-    "pyproject-fmt==2.31.3",
+    "no-tuple-returns==2026.12.7",
+    "prek==0.6.0",
+    "pyproject-fmt==2.31.4",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.6",
@@ -90,7 +91,6 @@ lint.per-file-ignores."tests/*.py" = [
     "PLR2004",
     "S603",
 ]
-lint.external = [ "NTR" ]
 lint.pydocstyle.convention = "google"
 
 [tool.pyproject-fmt]
@@ -121,6 +121,22 @@ report.exclude_also = [
     "if TYPE_CHECKING:",
 ]
 report.show_missing = true
+
+[tool.importlinter]
+root_package = "doc8_inline_markup"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "rst-without-doc8"
+name = "reStructuredText analysis stays independent of Doc8"
+type = "forbidden"
+source_modules = [
+    "doc8_inline_markup._rst",
+]
+forbidden_modules = [
+    "doc8_inline_markup._doc8",
+    "doc8",
+]
 
 [tool.strict_kwargs]
 require_explicit_parameter_kinds = true

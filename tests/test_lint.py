@@ -20,6 +20,7 @@ if TYPE_CHECKING:
         ("First line.\n**Use\n``event_id`` here.**\n", [3]),
         ("``ok``\n**``first``** and **``second``**\n", [2, 2]),
         ("**``first`` and ``second``**\n", [1]),
+        ("First **``one``**.\n\n``safe``\n**``two``**.\n", [1, 4]),
         ("**Use ``event\nid`` here.**\n", [1]),
         ("**Documentation** and ``event_id``.\n", []),
         ("**An unmatched ``marker**\n", []),
