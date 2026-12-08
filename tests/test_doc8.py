@@ -13,8 +13,8 @@ if TYPE_CHECKING:
 
 
 @pytest.mark.parametrize(
-    ("filename", "content", "expected_status"),
-    [
+    argnames=("filename", "content", "expected_status"),
+    argvalues=[
         ("bad.rst", "**``event_id`` deduplication**\n", 1),
         ("good.rst", "``event_id`` deduplication\n", 0),
         ("notes.txt", "**``event_id`` deduplication**\n", 0),
@@ -28,17 +28,17 @@ def test_doc8(
     expected_status: int,
 ) -> None:
     """Detect nested literals only in RST files processed by doc8."""
-    command = shutil.which("doc8")
+    command = shutil.which(cmd="doc8")
     assert command is not None
     source = tmp_path / filename
     _ = source.write_text(
-        f"Sample\n======\n\n{content}",
+        data=f"Sample\n======\n\n{content}",
         encoding="utf-8",
         newline="\n",
     )
 
     result = subprocess.run(
-        [command, "--quiet", str(source)],
+        args=[command, "--quiet", str(object=source)],
         check=False,
         capture_output=True,
         text=True,

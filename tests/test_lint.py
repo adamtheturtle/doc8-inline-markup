@@ -13,8 +13,8 @@ if TYPE_CHECKING:
 
 
 @pytest.mark.parametrize(
-    ("text", "lines"),
-    [
+    argnames=("text", "lines"),
+    argvalues=[
         (".. note:: **``event_id`` deduplication**\n", [1]),
         ("*Use ``event_id`` for lookup.*\n", [1]),
         ("First line.\n**Use\n``event_id`` here.**\n", [3]),
@@ -42,6 +42,9 @@ def test_inline_markup(*, text: str, lines: list[int]) -> None:
 def test_include_is_not_read(*, tmp_path: Path) -> None:
     """Leave included documents for independent lint runs."""
     included = tmp_path / "included.rst"
-    _ = included.write_text("**``event_id``**\n", encoding="utf-8")
+    _ = included.write_text(data="**``event_id``**\n", encoding="utf-8")
     source = tmp_path / "guide.rst"
-    assert lint(text=".. include:: included.rst\n", source=str(source)) == []
+    assert (
+        lint(text=".. include:: included.rst\n", source=str(object=source))
+        == []
+    )
