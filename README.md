@@ -1,27 +1,25 @@
-doc8 Inline Markup
-==================
+# doc8 Inline Markup
 
 A doc8 plugin that detects inline literals inside bold or italic
 reStructuredText. Docutils treats the inner backticks as text, which
 makes the code render with visible backticks. The check reports RST001.
 
-For example, change this note::
+For example, change this note:
 
     .. note:: **``event_id`` deduplication**
 
-to::
+to:
 
     .. note:: ``event_id`` deduplication
 
-Installation
-------------
+## Installation
 
 Install the plugin in the same environment as doc8. For a uv project,
-add it as a development dependency::
+add it as a development dependency:
 
     uv add --dev doc8-inline-markup
 
-Run doc8 as usual::
+Run doc8 as usual:
 
     uv run doc8 docs/guide.rst
 
