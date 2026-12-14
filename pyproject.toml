@@ -86,10 +86,10 @@ lint.ignore = [
     "CPY001",
     "D205",
     "ISC001",
-    "S101",
 ]
 lint.per-file-ignores."tests/*.py" = [
     "PLR2004",
+    "S101",
     "S603",
 ]
 lint.pydocstyle.convention = "google"
