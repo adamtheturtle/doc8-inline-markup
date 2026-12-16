@@ -56,7 +56,7 @@ dev = [
     "shellcheck-py==0.11.0.1",
     "sphinx-lint==1.1.0",
     "strict-kwargs==2026.12.12",
-    "types-docutils==0.23.0.20261122",
+    "types-docutils==0.23.1.20261212",
 ]
 format-dedent = [ "format-dedent==0.2.0" ]
 release = [
