@@ -52,7 +52,7 @@ dev = [
     "pyproject-fmt==2.31.4",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "pytest-fail-on-skip==2026.12.16",
+    "pytest-fail-on-skip==2026.12.16.1",
     "ruff==0.17.7",
     "shellcheck-py==0.11.0.1",
     "sphinx-lint==1.1.0",
@@ -109,7 +109,6 @@ strict = true
 overrides = [ { module = [ "doc8.checks", "doc8.parser" ], follow_untyped_imports = true } ]
 
 [tool.pytest]
-fail_on_skip = [ "." ]
 strict = true
 
 [tool.coverage]
